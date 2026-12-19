@@ -23,4 +23,18 @@ urlpatterns = [
         auth_views.LogoutView.as_view(next_page='login'),
         name='logout'
     ),
+
+    path('audit-report/', views.audit_report, name='audit_report'),
+
+    path(
+    'export-activity-csv/',
+    views.export_activity_csv,
+    name='export_activity_csv'
+    ),
+
+    path(
+    'session-management/',
+    views.session_management,
+    name='session_management'
+    ),
 ]

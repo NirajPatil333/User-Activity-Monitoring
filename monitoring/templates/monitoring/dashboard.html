@@ -12,24 +12,38 @@
 
 <body class="bg-light">
 
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
 
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
+        <span class="navbar-brand">
+            User Activity Monitoring
+        </span>
 
-            <span class="navbar-brand">
-                User Activity Monitoring
-            </span>
+        <div class="d-flex gap-2">
+
+            <a href="{% url 'audit_report' %}"
+               class="btn btn-outline-info btn-sm">
+                Audit Report
+            </a>
+
+            {% if user.is_staff %}
+            <a href="{% url 'session_management' %}"
+               class="btn btn-outline-warning btn-sm">
+                Session Management
+            </a>
+            {% endif %}
 
             <form method="POST" action="{% url 'logout' %}">
                 {% csrf_token %}
-
-                <button type="submit" class="btn btn-outline-light btn-sm">
+                <button type="submit"
+                        class="btn btn-outline-light btn-sm">
                     Logout
                 </button>
             </form>
 
         </div>
-    </nav>
+    </div>
+</nav>
 
 
     <div class="container mt-4">
